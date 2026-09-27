@@ -114,6 +114,8 @@ def windows_set_version(exe, version):
     except ImportError:  # Pyinstaller >= 5.8
         from PyInstaller.utils.win32.versioninfo import write_version_info_to_executable as SetVersion
 
+import utils.transport
+import utils.session
     version_list = version_to_list(version)
     suffix = MACHINE and f'_{MACHINE}'
     SetVersion(exe, VSVersionInfo(
